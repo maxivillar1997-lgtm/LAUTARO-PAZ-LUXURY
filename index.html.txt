@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title> LAUTARO PAZ | Perfumes Árabes de Lujo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --black:#050505;
+      --gold:#c6a769;
+      --gold-light:#e7d4a0;
+      --white:#f5f5f5;
+      --gray:#9b9b9b;
+      --card:#111111;
+    }
+
+    body{
+      background:var(--black);
+      color:var(--white);
+      font-family:'Outfit',sans-serif;
+      overflow-x:hidden;
+    }
+
+    header{
+      width:100%;
+      padding:25px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      background:rgba(0,0,0,0.5);
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    .logo{
+      font-size:34px;
+      font-family:'Cormorant Garamond',serif;
+      color:var(--gold-light);
+      font-weight:700;
+    }
+
+    nav{
+      display:flex;
+      gap:30px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    nav a:hover{
+      color:var(--gold);
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:80px;
+      padding:140px 8% 80px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:320px;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero-text span{
+      color:var(--gold);
+      letter-spacing:3px;
+      font-size:14px;
+      text-transform:uppercase;
+    }
+
+    .hero-text h1{
+      font-size:78px;
+      line-height:0.95;
+      margin:25px 0;
+      font-family:'Cormorant Garamond',serif;
+      color:var(--gold-light);
+    }
+
+    .hero-text p{
+      color:var(--gray);
+      line-height:1.9;
+      max-width:600px;
+      margin-bottom:35px;
+      font-size:18px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 30px;
+      border-radius:10px;
+      text-decoration:none;
+      transition:0.4s;
+      font-weight:500;
+    }
+
+    .btn-gold{
+      background:linear-gradient(45deg,var(--gold),var(--gold-light));
+      color:black;
+    }
+
+    .btn-gold:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 25px rgba(198,167,105,0.4);
+    }
+
+    .btn-line{
+      border:1px solid var(--gold);
+      color:var(--gold);
+    }
+
+    .btn-line:hover{
+      background:var(--gold);
+      color:black;
+    }
+
+    .hero-image{
+      flex:1;
+      min-width:300px;
+      display:flex;
+      justify-content:center;
+      animation:float 5s ease-in-out infinite;
+    }
+
+    .hero-image img{
+      width:100%;
+      max-width:450px;
+      border-radius:30px;
+      box-shadow:0 0 50px rgba(198,167,105,0.2);
+    }
+
+    section{
+      padding:110px 8%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .title span{
+      color:var(--gold);
+      letter-spacing:3px;
+      font-size:14px;
+      text-transform:uppercase;
+    }
+
+    .title h2{
+      font-size:60px;
+      margin-top:15px;
+      color:var(--gold-light);
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.5s;
+      backdrop-filter:blur(15px);
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      border-color:rgba(198,167,105,0.5);
+      box-shadow:0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    .card img{
+      width:100%;
+      height:340px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      font-size:28px;
+      color:var(--gold);
+      margin-bottom:15px;
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    .card-content p{
+      color:var(--gray);
+      line-height:1.8;
+    }
+
+    .about{
+      display:flex;
+      align-items:center;
+      gap:60px;
+      flex-wrap:wrap;
+    }
+
+    .about img{
+      width:100%;
+      max-width:500px;
+      border-radius:30px;
+    }
+
+    .about-text{
+      flex:1;
+      min-width:320px;
+    }
+
+    .about-text h2{
+      font-size:60px;
+      color:var(--gold-light);
+      margin-bottom:25px;
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    .about-text p{
+      color:var(--gray);
+      line-height:1.9;
+      margin-bottom:20px;
+    }
+
+    .benefits{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:25px;
+    }
+
+    .benefit{
+      background:var(--card);
+      padding:35px;
+      border-radius:20px;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .benefit:hover{
+      transform:translateY(-10px);
+      border-color:rgba(198,167,105,0.3);
+    }
+
+    .benefit h3{
+      color:var(--gold);
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .benefit p{
+      color:var(--gray);
+      line-height:1.8;
+    }
+
+    .testimonials{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .testimonial{
+      background:rgba(255,255,255,0.03);
+      padding:35px;
+      border-radius:25px;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .testimonial p{
+      color:var(--gray);
+      line-height:1.9;
+      margin-bottom:20px;
+    }
+
+    .testimonial h4{
+      color:var(--gold);
+    }
+
+    footer{
+      padding:80px 8%;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.06);
+    }
+
+    footer h2{
+      font-size:50px;
+      margin-bottom:20px;
+      color:var(--gold-light);
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    footer p{
+      color:var(--gray);
+      margin-bottom:25px;
+      line-height:1.8;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+      margin-bottom:30px;
+    }
+
+    .socials a{
+      padding:14px 24px;
+      border-radius:12px;
+      text-decoration:none;
+      color:var(--gold);
+      border:1px solid rgba(198,167,105,0.3);
+      background:rgba(255,255,255,0.03);
+      transition:0.4s;
+    }
+
+    .socials a:hover{
+      background:var(--gold);
+      color:black;
+      transform:translateY(-5px);
+      box-shadow:0 10px 20px rgba(198,167,105,0.3);
+    }
+
+    .copy{
+      margin-top:25px;
+      font-size:14px;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-20px);}
+      100%{transform:translateY(0);}
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:900px){
+
+      .hero-text h1{
+        font-size:55px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .hero{
+        text-align:center;
+      }
+
+      .buttons{
+        justify-content:center;
+      }
+
+      .title h2,
+      .about-text h2,
+      footer h2{
+        font-size:42px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo">
+      LAUTARO PAZ LUXURY
+    </div>
+
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#coleccion">Colección</a>
+      <a href="#marca">Marca</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+  </header>
+
+  <section class="hero" id="inicio">
+
+    <div class="hero-text">
+
+      <span>Perfumes Árabes Exclusivos</span>
+
+      <h1>
+        Elegancia<br>
+        Oriental
+      </h1>
+
+      <p>
+        Descubre fragancias premium inspiradas en Dubái,
+        con oud, ámbar, almizcle y notas intensas diseñadas
+        para quienes buscan lujo y exclusividad.
+      </p>
+
+      <div class="buttons">
+
+        <a href="#coleccion" class="btn btn-gold">
+          Ver Colección
+        </a>
+
+        <a href="#contacto" class="btn btn-line">
+          Contáctanos
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+
+      <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1200&auto=format&fit=crop" alt="Perfume árabe">
+
+    </div>
+
+  </section>
+
+  <section id="coleccion">
+
+    <div class="title">
+      <span>Fragancias Exclusivas</span>
+      <h2>Nuestra Colección</h2>
+    </div>
+
+    <div class="products">
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop" alt="Perfume">
+
+        <div class="card-content">
+
+          <h3>Oud Imperial</h3>
+
+          <p>
+            Fragancia intensa con oud natural,
+            cuero oscuro y ámbar premium.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1200&auto=format&fit=crop" alt="Perfume">
+
+        <div class="card-content">
+
+          <h3>Noche de Dubái</h3>
+
+          <p>
+            Aroma sofisticado con especias orientales
+            e incienso elegante.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?q=80&w=1200&auto=format&fit=crop" alt="Perfume">
+
+        <div class="card-content">
+
+          <h3>Rosa del Desierto</h3>
+
+          <p>
+            Mezcla floral con rosa damascena,
+            vainilla y almizcle suave.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="marca">
+
+    <div class="about">
+
+      <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1200&auto=format&fit=crop" alt="Perfume lujo">
+
+      <div class="about-text">
+
+        <h2>
+          Inspirados en el lujo de Oriente
+        </h2>
+
+        <p>
+          Creamos perfumes exclusivos inspirados en la
+          tradición perfumista árabe y el lujo moderno.
+        </p>
+
+        <p>
+          Cada fragancia combina ingredientes premium,
+          diseño elegante y una experiencia inolvidable.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="beneficios">
+
+    <div class="title">
+      <span>Experiencia Premium</span>
+      <h2>Notas y Beneficios</h2>
+    </div>
+
+    <div class="benefits">
+
+      <div class="benefit">
+
+        <h3>Oud Natural</h3>
+
+        <p>
+          Aroma intenso y elegante con gran duración.
+        </p>
+
+      </div>
+
+      <div class="benefit">
+
+        <h3>Ámbar Oriental</h3>
+
+        <p>
+          Sensación cálida y sofisticada ideal para la noche.
+        </p>
+
+      </div>
+
+      <div class="benefit">
+
+        <h3>Almizcle Blanco</h3>
+
+        <p>
+          Fragancia limpia y premium con toque moderno.
+        </p>
+
+      </div>
+
+      <div class="benefit">
+
+        <h3>Duración Extrema</h3>
+
+        <p>
+          Perfumes diseñados para durar todo el día.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="clientes">
+
+    <div class="title">
+      <span>Clientes</span>
+      <h2>Opiniones Reales</h2>
+    </div>
+
+    <div class="testimonials">
+
+      <div class="testimonial">
+
+        <p>
+          “La mejor experiencia que tuve con perfumes árabes.
+          El aroma dura muchísimo.”
+        </p>
+
+        <h4>— Martín G.</h4>
+
+      </div>
+
+      <div class="testimonial">
+
+        <p>
+          “Diseño increíble y fragancias muy premium.
+          Parece una marca de Dubái.”
+        </p>
+
+        <h4>— Lucía R.</h4>
+
+      </div>
+
+      <div class="testimonial">
+
+        <p>
+          “La presentación y el olor son espectaculares.
+          Muy recomendable.”
+        </p>
+
+        <h4>— Nicolás T.</h4>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer id="contacto">
+
+    <h2>Contáctanos</h2>
+
+    <p>
+      Síguenos en nuestras redes sociales y descubre
+      nuestras fragancias exclusivas.
+    </p>
+
+    <div class="socials">
+
+      <a href="https://instagram.com" target="_blank">
+        Instagram
+      </a>
+
+      <a href="https://facebook.com" target="_blank">
+        Facebook
+      </a>
+
+      <a href="https://tiktok.com" target="_blank">
+        TikTok
+      </a>
+
+<a 
+href="https://wa.me/5493413154250?text=Hola%20quiero%20consultar%20por%20perfumes"
+target="_blank">
+  WhatsApp
+</a>
+
+    </div>
+
+    <p class="copy">
+      © 2026 LAUTARO PAZ LUXURY — Perfumes Árabes de Lujo
+    </p>
+
+  </footer>
+
+</body>
+</html>
